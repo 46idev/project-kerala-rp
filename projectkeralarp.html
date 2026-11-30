@@ -11,28 +11,57 @@
 
   #hud { position: fixed; inset: 0; pointer-events: none; }
 
+  /* INSTAGRAM FOUNDER SIDE BADGE */
   #founder-side-badge {
     position: fixed;
-    right: 10px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(9, 15, 24, 0.82);
-    border: 1px solid rgba(244, 114, 182, 0.55);
-    border-radius: 10px;
-    padding: 8px 11px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #f8fafc;
+    background: rgba(9, 15, 24, 0.86);
+    border: 1px solid rgba(225, 48, 108, 0.65);
+    border-radius: 14px;
+    padding: 8px 12px;
     pointer-events: auto;
     z-index: 25;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  }
-  #founder-side-badge a {
-    color: #f472b6;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     text-decoration: none;
-    display: block;
-    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  #founder-side-badge:hover {
+    transform: translateY(-50%) scale(1.04);
+    border-color: #f472b6;
+  }
+  .ig-icon-wrap {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ig-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .ig-role {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .ig-handle {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #ffffff;
   }
 
   #top-bar {
@@ -139,6 +168,10 @@
     #stats-box { top: 68px; right: 10px; min-width: 145px; padding: 6px 9px; font-size: 10.5px; }
     #speedo { top: 168px; bottom: auto; right: 10px; min-width: 120px; padding: 6px 10px; }
     #speed-val { font-size: 20px; }
+    #founder-side-badge { top: 245px; right: 10px; transform: none; padding: 6px 9px; }
+    #founder-side-badge:hover { transform: scale(1.03); }
+    .ig-icon-wrap { width: 24px; height: 24px; }
+    .ig-handle { font-size: 11px; }
   }
 
   /* START SCREEN */
@@ -164,6 +197,12 @@
     padding: 13px; font-size: 16px; font-weight: 800; border-radius: 10px; cursor: pointer;
   }
   #play-btn:hover { background: #4ade80; }
+  .start-ig-link {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 14px;
+    padding: 7px 14px; border-radius: 20px; background: rgba(225, 48, 108, 0.14);
+    border: 1px solid rgba(225, 48, 108, 0.5); color: #ffffff;
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+  }
 </style>
 </head>
 <body>
@@ -188,11 +227,31 @@
       </select>
     </div>
     <button id="play-btn">ENTER KERALA WORLD</button>
+    <a class="start-ig-link" href="https://instagram.com/abideevvv" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>Follow Founder @abideevvv</span>
+    </a>
   </div>
 </div>
 
 <div id="hud">
-  <div id="founder-side-badge">Founder<a href="https://instagram.com/abideevvv" target="_blank">@abideevvv</a></div>
+  <a id="founder-side-badge" href="https://instagram.com/abideevvv" target="_blank" title="Follow Founder on Instagram">
+    <div class="ig-icon-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </div>
+    <div class="ig-info">
+      <span class="ig-role">Founder</span>
+      <span class="ig-handle">@abideevvv</span>
+    </div>
+  </a>
 
   <div id="controls-help">
     <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Move &amp; Drive &nbsp; <kbd>Shift</kbd> Sprint</div>
